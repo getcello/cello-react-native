@@ -167,6 +167,10 @@ function getConfiguration(): Promise<CelloConfiguration | null> {
   return CelloReactNative.getConfiguration();
 }
 
+function configure(productId: string) {
+  return CelloReactNative.configure(productId);
+}
+
 function handleUrl(url: string): Promise<boolean> {
   return CelloReactNative.handleUrl(url);
 }
@@ -213,6 +217,7 @@ const Cello = {
   getActiveUcc,
   getCampaignConfig,
   getConfiguration,
+  configure,
   handleUrl,
   getPendingReferral,
   setReferralCode,

@@ -42,6 +42,8 @@ RCT_EXTERN_METHOD(getCampaignConfig:(RCTPromiseResolveBlock)resolve
 RCT_EXTERN_METHOD(getConfiguration:(RCTPromiseResolveBlock)resolve
                   withRejecter:(RCTPromiseRejectBlock)reject)
 
+RCT_EXTERN_METHOD(configure:(NSString *)productId)
+
 RCT_EXTERN_METHOD(handleUrl:(NSString *)url
                  withResolver:(RCTPromiseResolveBlock)resolve
                  withRejecter:(RCTPromiseRejectBlock)reject)

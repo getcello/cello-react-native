@@ -200,6 +200,11 @@ class CelloReactNativeModule(reactContext: ReactApplicationContext) :
   }
 
   @ReactMethod
+  fun configure(productId: String) {
+    Cello.configure(reactApplicationContext, productId)
+  }
+
+  @ReactMethod
   fun handleUrl(url: String, promise: Promise) {
     promise.resolve(Cello.handleLink(reactApplicationContext, url))
   }

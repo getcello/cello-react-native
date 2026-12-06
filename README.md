@@ -229,7 +229,13 @@ A Cello referral link (`https://<shortname>.cello.so/<code>`) can open your app 
 
    Without Expo, add `applinks:<shortname>.cello.so` under Signing & Capabilities > Associated Domains in Xcode, and an `android:autoVerify="true"` intent filter for `https://<shortname>.cello.so` to your main activity.
 
-2. Forward incoming links to the SDK. `handleUrl` resolves `true` only for Cello links, so pass anything else to your own routing. With Expo Router, in `app/+native-intent.tsx`:
+2. Give the SDK your product ID when the app starts, once, outside any component (for example at the top of `index.js` or `app/_layout.tsx`). It's the same product ID you pass to `Cello.initialize`. Links arrive before anyone signs in, so the SDK needs it before `initialize`; a link that comes in first waits for it.
+
+   ```ts
+   Cello.configure('your-product-id');
+   ```
+
+3. Forward incoming links to the SDK. `handleUrl` resolves `true` only for Cello links, so pass anything else to your own routing. With Expo Router, in `app/+native-intent.tsx`:
 
    ```ts
    import Cello from '@getcello/cello-react-native';
@@ -241,7 +247,7 @@ A Cello referral link (`https://<shortname>.cello.so/<code>`) can open your app 
 
    Without Expo Router, call `Cello.handleUrl(url)` from `Linking.getInitialURL()` and `Linking.addEventListener('url', ...)`.
 
-3. Read the referral. It arrives as the `CelloEvents.referralReceived` event and stays available from `Cello.getPendingReferral()` until `Cello.initialize` sends it with the new user's first boot.
+4. Read the referral. It arrives as the `CelloEvents.referralReceived` event and stays available from `Cello.getPendingReferral()` until `Cello.initialize` sends it with the new user's first boot.
 
    ```ts
    Cello.getPendingReferral().then(setReferral);
@@ -250,11 +256,11 @@ A Cello referral link (`https://<shortname>.cello.so/<code>`) can open your app 
 
    A referral has `code`, `destination`, `campaignId`, `referrerFirstName`, `url`, `source` (`appLink`, `installReferrer`, `universalLink`, `pasteboard` or `code`), `isDeferred` and `receivedAt`.
 
-4. After a Google Play install, the landing page has put the link in the install referrer. On first launch, call `Cello.checkInstallReferrer()`; the referral then arrives like a tapped link. It resolves `false` on iOS.
+5. After a Google Play install, the landing page has put the link in the install referrer. On first launch, call `Cello.checkInstallReferrer()`; the referral then arrives like a tapped link. It resolves `false` on iOS.
 
    After an App Store install, the landing page copies the link before sending people to the store. On first launch, call `Cello.checkPasteboardForReferral()`; when it resolves `true`, show `<CelloPasteButton style={{ width: 160, height: 48 }} />`. One tap gives the SDK the link without iOS's paste alert (iOS 16 and later). `Cello.readPasteboardForReferral()` reads it directly and shows the alert instead.
 
-5. If someone types a code, call `Cello.setReferralCode(code)`.
+6. If someone types a code, call `Cello.setReferralCode(code)`.
 
 ---
 

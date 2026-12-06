@@ -130,6 +130,11 @@ class CelloReactNative: NSObject {
     }
   }
 
+  @objc(configure:)
+  func configure(productId: String) {
+    Cello.configure(productId: productId)
+  }
+
   @objc(handleUrl:withResolver:withRejecter:)
   func handleUrl(url: String, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) {
     guard let parsed = URL(string: url) else {
