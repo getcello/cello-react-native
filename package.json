@@ -94,8 +94,8 @@
   ],
   "celloSdk": {
     "ios": {
-      "version": "0.16.1",
-      "checksum": "b6ebeb031b8cec4992ee27c620ee7bd89b979cd17218e59c7e4159062994e8c9"
+      "version": "0.17.0",
+      "checksum": "c0a373f960e056664c0fc99ab0bcb866070959a3ddca095674c08942cef6e3cb"
     }
   },
   "packageManager": "yarn@3.6.1",
